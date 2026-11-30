@@ -1,0 +1,352 @@
+
+/* Efectos visuales reutilizables */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-45px);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(45px);
+}
+
+/* Elementos interactivos */
+
+.hover-lift {
+  transition:
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal);
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
+}
+
+.image-zoom {
+  overflow: hidden;
+}
+
+.image-zoom img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.image-zoom:hover img {
+  transform: scale(1.06);
+}
+
+/* Indicador global del progreso de lectura */
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99999;
+
+  width: 100%;
+  height: 4px;
+
+  background: #b7ed64;
+  box-shadow: 0 0 12px rgba(183, 237, 100, 0.35);
+
+  transform: scaleX(0);
+  transform-origin: left center;
+
+  pointer-events: none;
+}
+
+/* Capas compartidas por las tres transiciones */
+
+.cfp-transition-outgoing,
+.cfp-transition-incoming,
+.cfp-community-outgoing,
+.cfp-community-incoming,
+.cfp-news-outgoing,
+.cfp-news-incoming {
+  position: absolute;
+  left: 0;
+  right: 0;
+
+  height: clamp(200px, 30vw, 420px);
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Iluminación de salida */
+
+.cfp-transition-outgoing,
+.cfp-community-outgoing,
+.cfp-news-outgoing {
+  bottom: 0;
+  z-index: 1;
+
+  background: radial-gradient(
+    ellipse 85% 75% at 50% 100%,
+    rgba(183, 237, 100, 0.22),
+    transparent 78%
+  );
+}
+
+/* Capas de entrada */
+
+.cfp-transition-incoming,
+.cfp-community-incoming,
+.cfp-news-incoming {
+  top: 0;
+  z-index: 0;
+}
+
+/* Luces y cuadrículas */
+
+.cfp-transition-glow,
+.cfp-transition-grid,
+.cfp-community-light,
+.cfp-community-grid,
+.cfp-news-light,
+.cfp-news-grid {
+  position: absolute;
+  inset: 0;
+}
+
+/* Iluminación de Proyectos */
+
+.cfp-transition-glow {
+  background: radial-gradient(
+    ellipse 90% 75% at 50% 0%,
+    rgba(183, 237, 100, 0.27),
+    rgba(35, 102, 55, 0.12) 45%,
+    transparent 80%
+  );
+
+  filter: blur(18px);
+}
+
+/* Iluminación de Comunidad y Noticias */
+
+.cfp-community-light,
+.cfp-news-light {
+  background: radial-gradient(
+    ellipse 90% 80% at 50% 0%,
+    rgba(183, 237, 100, 0.24),
+    rgba(35, 102, 55, 0.1) 50%,
+    transparent 80%
+  );
+}
+
+/* Cuadrícula de Proyectos */
+
+.cfp-transition-grid {
+  background-image:
+    linear-gradient(
+      rgba(183, 237, 100, 0.08) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(183, 237, 100, 0.08) 1px,
+      transparent 1px
+    );
+
+  background-size: 65px 65px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    black,
+    transparent 95%
+  );
+}
+
+/* Cuadrícula de Comunidad y Noticias */
+
+.cfp-community-grid,
+.cfp-news-grid {
+  background-image:
+    linear-gradient(
+      rgba(183, 237, 100, 0.07) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(183, 237, 100, 0.07) 1px,
+      transparent 1px
+    );
+
+  background-size: 65px 65px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    black,
+    transparent 95%
+  );
+}
+
+/* Líneas de conexión */
+
+.cfp-transition-line,
+.cfp-community-line,
+.cfp-news-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #b7ed64 25%,
+    #e2ffb4 50%,
+    #b7ed64 75%,
+    transparent
+  );
+
+  box-shadow:
+    0 0 15px rgba(183, 237, 100, 0.6),
+    0 0 35px rgba(183, 237, 100, 0.25);
+}
+
+/* Mantiene el contenido por encima de las capas */
+
+.projects-container,
+.associates-container,
+.news-container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Transición progresiva de Noticias hacia Footer */
+
+.cfp-footer-outgoing,
+.cfp-footer-incoming {
+  position: absolute;
+  left: 0;
+  right: 0;
+
+  height: clamp(200px, 30vw, 420px);
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Luz que acompaña la salida de Noticias */
+.cfp-footer-outgoing {
+  bottom: 0;
+  z-index: 1;
+
+  background: radial-gradient(
+    ellipse 85% 75% at 50% 100%,
+    rgba(183, 237, 100, 0.2),
+    transparent 78%
+  );
+}
+
+/* Capas decorativas de entrada */
+.cfp-footer-incoming {
+  top: 0;
+  z-index: 0;
+}
+
+.cfp-footer-light,
+.cfp-footer-grid {
+  position: absolute;
+  inset: 0;
+}
+
+/* Resplandor de la escena final */
+.cfp-footer-light {
+  background: radial-gradient(
+    ellipse 90% 80% at 50% 0%,
+    rgba(183, 237, 100, 0.28),
+    rgba(35, 102, 55, 0.12) 50%,
+    transparent 80%
+  );
+}
+
+/* Cuadrícula de construcción */
+.cfp-footer-grid {
+  background-image:
+    linear-gradient(
+      rgba(183, 237, 100, 0.07) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(183, 237, 100, 0.07) 1px,
+      transparent 1px
+    );
+
+  background-size: 65px 65px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    black,
+    transparent 95%
+  );
+}
+
+/* El contenido permanece sobre las capas */
+.footer-container {
+  position: relative;
+  z-index: 2;
+}
+
+
+/* Adaptación para dispositivos móviles */
+
+@media (max-width: 650px) {
+  .cfp-transition-outgoing,
+  .cfp-transition-incoming,
+  .cfp-community-outgoing,
+  .cfp-community-incoming,
+  .cfp-news-outgoing,
+  .cfp-news-incoming {
+    height: 190px;
+  }
+
+  .cfp-transition-grid,
+  .cfp-community-grid,
+  .cfp-news-grid {
+    background-size: 40px 40px;
+  }
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-left,
+  .reveal-right {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hover-lift,
+  .image-zoom img {
+    transition: none;
+  }
+
+  .hover-lift:hover,
+  .image-zoom:hover img {
+    transform: none;
+  }
+
+  .cfp-transition-outgoing,
+  .cfp-transition-incoming,
+  .cfp-community-outgoing,
+  .cfp-community-incoming,
+  .cfp-news-outgoing,
+  .cfp-news-incoming {
+    display: none;
+  }
+}
