@@ -251,8 +251,6 @@ Ingeniera de Sistemas y Computación
 
 **Desarrollo Frontend**
 
-Desarrollo de componentes Astro, implementación de interacciones con JavaScript, integración de animaciones GSAP y adaptación de la interfaz a diferentes dispositivos.
-
 [![GitHub](https://img.shields.io/badge/GitHub-natalia482-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/natalia482)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Perfil_profesional-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/briyit-natalia-villalobos-rodriguez-ingeniera-de-sistemas/)
 

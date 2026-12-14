@@ -26,6 +26,10 @@ const contact = {
 
 };
 
+const developerLinkedIn =
+
+  "https://www.linkedin.com/in/briyit-natalia-villalobos-rodriguez-ingeniera-de-sistemas/";
+
 ---
 
 <footer
@@ -159,13 +163,13 @@ const contact = {
 
           agropecuaria y el bienestar de nuestras familias
 
-          campesinas en AGUABONITA, Cundinamarca.
+          campesinas en Aguabonita, Cundinamarca.
 
         </p>
 
         <span class="footer-brand-location">
 
-          AGUABONITA, AGUABONITA · COLOMBIA
+          AGUABONITA, SILVANIA · COLOMBIA
 
         </span>
 
@@ -381,11 +385,43 @@ const contact = {
 
       </p>
 
-      <span class="footer-bottom-location">
+      <a
 
-        AGUABONITA · CUNDINAMARCA
+        href={developerLinkedIn}
 
-      </span>
+        target="_blank"
+
+        rel="noopener noreferrer"
+
+        class="footer-credit"
+
+        aria-label="Desarrollado en colaboración con Ingeniera Natalia Villalobos. Ver perfil de LinkedIn"
+
+      >
+
+        Desarrollado en colaboración con
+
+        <strong>Ingeniera Natalia Villalobos</strong>
+
+        <svg
+
+          viewBox="0 0 24 24"
+
+          width="18"
+
+          height="18"
+
+          fill="currentColor"
+
+          aria-hidden="true"
+
+        >
+
+          <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12Zm1.78 13.02H3.56V9h3.56v11.45ZM22.22 0H1.77C.8 0 0 .77 0 1.72v20.56C0 23.23.8 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z" />
+
+        </svg>
+
+      </a>
 
       <a
 
@@ -997,6 +1033,52 @@ const contact = {
 
   }
 
+  .footer-credit {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 4px;
+
+    color: rgba(255, 255, 255, 0.45);
+
+    font-size: 11px;
+
+    line-height: 1.7;
+
+    text-align: center;
+
+    text-decoration: none;
+
+  }
+
+  .footer-credit strong {
+
+    color: #b7ed64;
+
+  }
+
+  .footer-credit svg {
+
+    margin-left: 3px;
+
+    color: #b7ed64;
+
+    transition: transform 0.3s ease;
+
+  }
+
+  .footer-credit:hover svg {
+
+    transform: translateY(-3px);
+
+  }
+
   .back-to-top {
 
     display: inline-flex;
@@ -1152,6 +1234,14 @@ const contact = {
       align-items: flex-start;
 
       gap: 20px;
+
+    }
+
+    .footer-credit {
+
+      justify-content: flex-start;
+
+      text-align: left;
 
     }
 
